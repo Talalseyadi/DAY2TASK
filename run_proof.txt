@@ -1,0 +1,47 @@
+RUN 1:
+Command:
+python log_tool.py --level ERROR
+Terminal Output:
+Valid lines scanned: 4
+Lines written: 1
+Output file: filtered_logs.txt
+
+RUN 2:
+Command:
+python log_tool.py --service auth --out auth_logs.txt
+Terminal Output:
+Valid lines scanned: 4
+Lines written: 2
+Output file: auth_logs.txt
+
+RUN 3:
+Command:
+python log_tool.py --level WARN --service api --out warn_api.txt
+Terminal Output:
+Valid lines scanned: 4
+Lines written: 1
+Output file: warn_api.txt
+
+RUN 4:
+Command:
+python log_tool.py --help
+Terminal Output:
+usage: log_tool.py [-h] [--level {INFO,WARN,ERROR}] [--service SERVICE]
+                   [--out OUT]
+
+Filter cloud logs by level and/or service.
+
+options:
+  -h, --help            show this help message and exit
+  --level {INFO,WARN,ERROR}
+                        Filter by log level
+  --service SERVICE     Filter by service
+  --out OUT             Output file
+
+RUN 5:
+Command:
+python log_tool.py
+Terminal Output:
+Valid lines scanned: 4
+Lines written: 4
+Output file: filtered_logs.txt
